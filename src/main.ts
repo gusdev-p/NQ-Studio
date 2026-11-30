@@ -59,7 +59,6 @@ function initAPI() {
     iconsHandler = new IconsHandler(true)
     ideHandler = new IDEHandler(devMode);
     processManager = new ProcessManagerHandler(devMode);
-    gitHandler = new GitHandler(ideHandler.globalRoot);
 
     // lsp = new LSP(lspLogs);
 }
@@ -72,7 +71,6 @@ function deinitAPI() {
     iconsHandler.unregister();
     ideHandler.unregister();
     processManager.unregister();
-    gitHandler.unregister();
 }
 
 let lspHandler: LSPHandler;
@@ -91,9 +89,9 @@ const stateManager = new SettingsManager(devMode);
 stateManager.open(path.join(app.getPath("appData"), "nq-studio", "saves.json"));
 
 function bootstrap() {
-    // init the main API
+	// init the main API
     initAPI();
-
+	
 	// theme definition
     const electronDark = nativeTheme.shouldUseDarkColors;
     let darkTheme: boolean = false;
@@ -116,7 +114,7 @@ function bootstrap() {
                 if (devMode) console.log(`[BOOTSTRAP ERROR]: can't set theme :( Variant: '${theme?.Variant}'`);
                 return;
             }
-            backgroundColor = theme.Theme["--backgroundColor"] ?? "#222";
+            backgroundColor = theme.Theme["--bootstrapBackground"] ?? "#222";
             break;
         }
 
@@ -218,6 +216,7 @@ function createBootstrap() {
     window.maximize();
     lspHandler = new LSPHandler(lspLogs, window, ideHandler.globalRoot);
     lspHandler.register();
+	gitHandler = new GitHandler(ideHandler.globalRoot);
 };
 
 async function reloadIDE() {
@@ -234,6 +233,7 @@ async function reloadIDE() {
     terminal.delete();
     terminal.unregister();
     windowManager.unregister();
+	gitHandler.unregister();
     deinitAPI();
 
     allowClose = true;
