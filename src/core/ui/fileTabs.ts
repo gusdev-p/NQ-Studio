@@ -1,4 +1,5 @@
 import { DeleteTab, TabOpen } from "../../events/tabs";
+import { initHover } from "../utils/hover";
 
 interface TabInfo {
     element: HTMLDivElement;
@@ -26,7 +27,7 @@ export class FileTabs {
     private root: HTMLDivElement;
     private bar: HTMLDivElement;
     private elements: Map<string, TabInfo>;
-    private activeIdentifier: string | undefined;
+    private activeIdentifier: string | null = null;
 
     constructor(root: HTMLDivElement) {
         this.root = root;
@@ -37,7 +38,6 @@ export class FileTabs {
         bar.style.maxWidth = "100%";
         bar.style.height = "30px";
         bar.style.display = "flex";
-        bar.style.gap = "5px";
         bar.style.background = "var(--surfaceColor)";
         bar.style.border = "1px solid var(--borderColor)";
         bar.style.borderRadius = "8px";
@@ -95,7 +95,7 @@ export class FileTabs {
         tab.element.remove();
 
         if (this.activeIdentifier === identifier) {
-            this.activeIdentifier = undefined;
+            this.activeIdentifier = null;
 
             const last = Array.from(this.elements.values()).at(-1);
 
@@ -117,14 +117,38 @@ export class FileTabs {
         console.log("tab:", tab.fileName, "received the buffer:", tab.buffer);
     }
 
-    public setActive(identifier: string) {
+    public setActive(identifier: string): boolean {
         if (!this.elements.has(identifier)) {
             console.log("the identifier:", identifier, " does not exists!");
-            return;
+            return false;
         };
+
+        if (this.activeIdentifier) {
+            const oldTab = this.getTab(this.activeIdentifier);
+
+            if (!oldTab) {
+                console.error("[FILE-TABS]: Can't get the old tab :( aborting operation....");
+                return false;
+            }
+
+            oldTab.element.style.background = "transparent";
+            oldTab.element.style.borderBottom = "none";
+        }
+
+        const tab = this.getTab(identifier);
+
+        if (!tab) {
+            console.error("[FILE-TABS]: Can't get the new tab :( aborting operation...");
+            return false;
+        }
+
+        tab.element.style.background = "var(--onSurfaceColor)";
+        tab.element.style.borderBottom = "solid 1px var(--accentColor)";
         
-        console.log("active tab defined to:", identifier);
+        console.log("[FILE-TABS]: New tab defined!", identifier);
         this.activeIdentifier = identifier;
+
+        return true;
     }
 
     public getActive() {
@@ -187,7 +211,7 @@ export class FileTabs {
         tab.style.height = "27px";
         tab.style.flex = "0 0 auto";
         tab.style.padding = "0 5px";
-        tab.style.background = "var(--onSurfaceColor)";
+        tab.style.background = "transparent";
         tab.style.color = "var(--fontColor)";
         tab.style.display = "flex";
         tab.style.alignItems = "center";
@@ -200,13 +224,6 @@ export class FileTabs {
             TabOpen(identifier, String(this.activeIdentifier), filePath)
         });
 
-        tab.addEventListener("mouseenter", (e) => {
-            tab.classList.add("hover");
-        });
-
-        tab.addEventListener("mouseleave", (e) => {
-            tab.classList.remove("hover");
-        });
 
         const tabLogo = document.createElement("img");
         tabLogo.src = fileIcon;
