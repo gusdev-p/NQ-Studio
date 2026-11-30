@@ -1,5 +1,5 @@
 {
-    // Console (terminal) Setttings
+    // Console (terminal) Settings
     "Console": {
         // The console font
         "Font Family": "JetBrainsMono Nerd Font",
@@ -21,22 +21,24 @@
         "Dark": {
             // The variant to the editor theme match well
             "Variant": "dark",
-            // The theme pallete
+            // The theme palette
             "Theme": {
-                "--backgroundColor": "linear-gradient(to bottom, #222, #333)", // background color
-                "--surfaceColor": "#333", // surface color (on top of the background)
-                "--onSurfaceColor": "#444", // on surface color (on top of the surface)
+                "--backgroundColor": "#202020", // background color
+                "--surfaceColor": "#282828", // surface color (on top of the background)
+                "--onSurfaceColor": "#363636", // on surface color (on top of the surface)
+                "--hoverColor": "#404040", // hover color
                 "--fontColor": "#f1f1f1", // font color
-                "--borderColor": "#666", // border color
+                "--borderColor": "#505050", // border color
                 "--linkColor": "#79b8ff", // link color
-                "--accentColor": "#AD344CFF" // optional: accent color
+                "--accentColor": "#AD344CFF", // optional: accent color
+				"--bootstrapBackground": "#202020" // bootstrap background color. Note: It MUST be a simple color
             }
         },
         // Light theme
         "Light": {
             // The variant to the editor theme match well
             "Variant": "light",
-            // The theme pallete
+            // The theme palette
             "Theme": {
                 "--backgroundColor": "#bdbdbd", // background color
                 "--surfaceColor": "#9f9f9f", // surface color (on top of the background)

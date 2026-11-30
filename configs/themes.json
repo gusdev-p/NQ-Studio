@@ -3,7 +3,7 @@
         "variant": "dark",
 
         "settings": {
-            "background": "#222222",
+            "background": "#202020",
             "foreground": "#f1f1f1",
             "caret": "#f1f1f1",
             "selection": "#70b4f8",
